@@ -1,0 +1,44 @@
+{
+  "name": "boliquote",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test --test-isolation=none src/quote.test.js src/saas/policy.test.js src/saas/cloudRepository.test.js src/saas/hardening.test.js tests/billing.test.js tests/billing.database.test.js tests/boundary-harness.test.js tests/multilingual.test.js tests/trial.database.test.js tests/operator.test.js tests/operations.test.js tests/routes.test.js tests/editor-actions.test.js tests/handoff.test.js tests/quotation-management.test.js tests/directory.test.js tests/followups.test.js tests/functional-finance.test.js tests/security-audit.test.js",
+    "test:integration": "node scripts/run-integration.mjs",
+    "test:browser": "playwright test",
+    "verify:release": "node scripts/release-gate.mjs",
+    "test:browser:configured": "playwright test --config playwright.hosted.config.js",
+    "test:billing": "node --test --test-isolation=none tests/billing.test.js tests/billing.database.test.js",
+    "billing:verify-plans": "node scripts/verify-razorpay-plans.mjs",
+    "test:browser:billing": "playwright test --config playwright.billing.config.js",
+    "test:integration:billing": "node scripts/run-billing-integration.mjs",
+    "test:regression": "node --test --test-isolation=none src/quote.test.js src/saas/policy.test.js src/saas/cloudRepository.test.js src/saas/hardening.test.js",
+    "test:boundary:local": "node --test --test-isolation=none tests/boundary-harness.test.js",
+    "test:integration:boundary": "node scripts/run-boundary-integration.mjs",
+    "test:browser:premium": "playwright test --config playwright.premium.config.js",
+    "test:integration:trial": "node scripts/run-trial-integration.mjs",
+    "test:operations": "node --test --test-isolation=none tests/operations.test.js",
+    "ops:report": "node scripts/ops-report.mjs",
+    "test:browser:journey": "playwright test --config playwright.journey.config.js"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-devanagari": "^5.2.0",
+    "@supabase/supabase-js": "^2.119.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.15",
+    "@playwright/test": "^1.65.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "supabase": "^3.0.0",
+    "vite": "^6.1.0"
+  }
+}

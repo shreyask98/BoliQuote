@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vite/
+*.log
+.npm-cache/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+.qa-python/
+supabase/.temp/
+.recovery-acceptance.local.json

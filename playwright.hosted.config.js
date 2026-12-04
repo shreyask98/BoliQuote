@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'tests/configured',outputDir:'test-results/hosted-artifacts',workers:1,retries:0,timeout:60000,expect:{timeout:15000},reporter:[['list'],['json',{outputFile:'test-results/hosted-preflight.json'}]],use:{baseURL:'http://localhost:5176',channel:'msedge',headless:true},webServer:{command:'npm run dev -- --host localhost --port 5176 --strictPort',url:'http://localhost:5176',reuseExistingServer:false,timeout:30000}});
